@@ -282,6 +282,18 @@ function doOneClick() {
 /* Mouse Click Listener */
 egg.addEventListener("click", doOneClick);
 
+/* Spacebar Listener (Keyboard & ESP32 BLE Keyboard) */
+window.addEventListener("keydown", (event) => {
+  if (event.code !== "Space" && event.key !== " ") return;
+  if (screenGame.classList.contains("hidden") || !state.player) return;
+
+  event.preventDefault();
+  if (event.repeat) return;
+
+  if (!state.running) startRound();
+  else doOneClick();
+});
+
 /* init */
 renderBoard();
 setPower(false);
